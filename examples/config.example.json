@@ -1,0 +1,61 @@
+{
+  "host_label": "demo-vps-01",
+  "disk_paths": [
+    "/"
+  ],
+  "thresholds": {
+    "cpu_percent": {
+      "warn": 75.0,
+      "critical": 90.0
+    },
+    "memory_percent": {
+      "warn": 80.0,
+      "critical": 92.0
+    },
+    "disk_percent": {
+      "warn": 80.0,
+      "critical": 90.0
+    },
+    "load_per_cpu": {
+      "warn": 1.5,
+      "critical": 2.5
+    }
+  },
+  "services": [
+    {
+      "name": "python-runtime-check",
+      "type": "command",
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "warn_latency_ms": 500,
+      "critical_latency_ms": 2000,
+      "timeout_sec": 3.0
+    },
+    {
+      "name": "example-api-placeholder",
+      "type": "http",
+      "url": "http://127.0.0.1:8080/health",
+      "expected_status": 200,
+      "expect_substring": "ok",
+      "warn_latency_ms": 400,
+      "critical_latency_ms": 1500,
+      "timeout_sec": 2.0
+    },
+    {
+      "name": "example-db-placeholder",
+      "type": "tcp",
+      "host": "192.0.2.10",
+      "port": 5432,
+      "warn_latency_ms": 200,
+      "critical_latency_ms": 1000,
+      "timeout_sec": 2.0
+    }
+  ],
+  "alerts": {
+    "webhook_url": "${VPS_ALERT_WEBHOOK_URL}",
+    "cooldown_seconds": 300,
+    "state_file": ""
+  }
+}
